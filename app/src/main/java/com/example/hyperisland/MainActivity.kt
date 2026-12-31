@@ -110,7 +110,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun IslandControlScreen(
-    onRequestOverlay = { }
+    onRequestOverlay = { },
     onToggleIsland: () -> Unit
 ) {
     Column(

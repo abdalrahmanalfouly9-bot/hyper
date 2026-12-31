@@ -9,7 +9,7 @@
         android:allowBackup="true"
         android:label="Hyper Island"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Material.Light.NoActionBar">
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <activity
             android:name=".MainActivity"
@@ -32,6 +32,4 @@
 
     </application>
 
-</manifest>
-
-
+</manifest

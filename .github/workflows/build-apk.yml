@@ -20,15 +20,26 @@ jobs:
           java-version: "17"
           cache: gradle
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-
-      - name: Assemble APK
-        run: ./gradlew assembleDebug
+      - name: Locate project and build APK
+        run: |
+          GRADLE_DIR="."
+          if [ ! -f "./gradlew" ]; then
+            FOUND_GRADLEW=$(find . -maxdepth 3 -name "gradlew" -print -quit)
+            if [ -n "$FOUND_GRADLEW" ]; then
+              GRADLE_DIR=$(dirname "$FOUND_GRADLEW")
+            fi
+          fi
+          cd "$GRADLE_DIR"
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleDebug
+          else
+            gradle assembleDebug
+          fi
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         if: success()
         with:
           name: android-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: "**/build/outputs/apk/debug/*.apk"

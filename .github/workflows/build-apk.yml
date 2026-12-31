@@ -22,13 +22,17 @@ jobs:
 
       - name: Locate project and build APK
         run: |
+          set -e
           GRADLE_DIR="."
           if [ ! -f "./gradlew" ]; then
-            FOUND_GRADLEW=$(find . -maxdepth 3 -name "gradlew" -print -quit)
+            FOUND_GRADLEW=$(find . -maxdepth 4 -name "gradlew" -print -quit)
             if [ -n "$FOUND_GRADLEW" ]; then
               GRADLE_DIR=$(dirname "$FOUND_GRADLEW")
+            elif [ -d "./hyper" ] && [ -f "./hyper/settings.gradle.kts" -o -f "./hyper/settings.gradle" ]; then
+              GRADLE_DIR="./hyper"
             fi
           fi
+          echo "Using project directory: $GRADLE_DIR"
           cd "$GRADLE_DIR"
           if [ -f "./gradlew" ]; then
             chmod +x ./gradlew

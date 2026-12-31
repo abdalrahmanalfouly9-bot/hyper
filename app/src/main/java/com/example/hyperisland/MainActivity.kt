@@ -114,7 +114,7 @@ fun IslandControlScreen(
     onRequestOverlay: () -> Unit,
     onToggleIsland: () -> Unit
 ) {
-    onToggleIsland: () -> Unit
+    
 ) {
     Column(
         modifier = Modifier

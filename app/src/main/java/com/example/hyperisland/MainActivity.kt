@@ -108,9 +108,12 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Composable
+
+    @Composable
 fun IslandControlScreen(
-    onRequestOverlay :{ }->Unit
+    onRequestOverlay: () -> Unit,
+    onToggleIsland: () -> Unit
+) {
     onToggleIsland: () -> Unit
 ) {
     Column(
